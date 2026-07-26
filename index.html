@@ -124,6 +124,23 @@
     justify-content:center;font-weight:700;}
   @media(max-width:520px){#lightbox .lb-close{top:6px;right:6px;}}
 
+  /* ===== 横スクロールできる表 ===== */
+  .tbl-scroll .tbl-area{position:relative;}
+  .tbl-scroll .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tbl-scroll table{min-width:760px;}
+  .tbl-scroll .tbl-hint{display:none;align-items:center;gap:5px;margin:4px 0 0;
+    font-size:.78rem;color:var(--sub);}
+  .tbl-scroll.is-scrollable .tbl-hint{display:flex;}
+  .tbl-scroll .tbl-hint::before{content:"";width:13px;height:13px;flex:none;
+    border:1.5px solid var(--sub);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);
+    animation:tblNudge 1.4s ease-in-out infinite;}
+  @keyframes tblNudge{0%,100%{transform:rotate(45deg) translate(0,0);}50%{transform:rotate(45deg) translate(2.5px,-2.5px);}}
+  .tbl-scroll .tbl-fade{position:absolute;top:0;bottom:0;right:0;width:26px;pointer-events:none;
+    background:linear-gradient(to right,rgba(255,255,255,0),rgba(255,255,255,.92));
+    opacity:0;transition:opacity .2s;}
+  .tbl-scroll.is-scrollable:not(.at-end) .tbl-fade{opacity:1;}
+  @media(prefers-reduced-motion:reduce){.tbl-scroll .tbl-hint::before{animation:none;}}
+
   .ph{border:1.5px dashed var(--hair-strong);border-radius:4px;background:var(--band);
     min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;color:var(--sub);padding:24px;gap:6px;}
@@ -249,31 +266,40 @@
     </div>
 
     <div class="req">
-      <p class="rt">⑤ 門柱<span class="badge b-fix">設置は確定（機種は2候補で比較中）</span></p>
-      <p>宅配ボックス付きの<strong>機能門柱を1基</strong>設置。機種は <a href="https://www.lixil.co.jp/lineup/gate_fence/function-ft/" target="_blank" rel="noopener" style="color:var(--green-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;">LIXIL 機能門柱 FT</a> と <a href="https://www.unison-net.com/gardenexterior/product/p61324/" target="_blank" rel="noopener" style="color:var(--green-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;">ユニソン ミース</a> の<strong>2候補で比較検討中</strong>です。<br>
+      <p class="rt">⑤ 門柱<span class="badge b-fix">設置は確定（機種は3候補で比較中）</span></p>
+      <p>宅配ボックス付きの<strong>機能門柱を1基</strong>設置。機種は <a href="https://www.lixil.co.jp/lineup/gate_fence/function-ft/" target="_blank" rel="noopener" style="color:var(--green-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;">LIXIL 機能門柱 FT</a>、<a href="https://www.lixil.co.jp/lineup/gate_fence/function-ff/" target="_blank" rel="noopener" style="color:var(--green-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;">LIXIL 機能門柱 FF</a>、<a href="https://www.unison-net.com/gardenexterior/product/p61324/" target="_blank" rel="noopener" style="color:var(--green-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;">ユニソン ミース</a> の<strong>3候補で比較検討中</strong>です。<br>
       設置位置は<strong>玄関のすぐ手前・前面の左寄せ</strong>（砂利＋防草シートのすぐ手前）。下のサイズ比較表と「駐車スペースの使い方」で、機種ごとの大きさ・駐車への影響を確認できます。</p>
 
-      <div style="overflow-x:auto;margin:10px 0 2px;">
-      <table style="border-collapse:collapse;width:100%;font-size:.86rem;line-height:1.5;">
+      <div class="tbl-scroll" style="margin:10px 0 2px;">
+      <div class="tbl-area">
+      <div class="tbl-wrap">
+      <table style="border-collapse:collapse;width:100%;table-layout:fixed;font-size:.86rem;line-height:1.5;">
         <thead>
           <tr>
-            <th style="border:1px solid #d9dad5;padding:6px 8px;background:#f0efec;text-align:left;">項目</th>
-            <th style="border:1px solid #d9dad5;padding:6px 8px;background:#f0efec;text-align:left;">LIXIL 機能門柱 FT</th>
-            <th style="border:1px solid #d9dad5;padding:6px 8px;background:#f0efec;text-align:left;">ユニソン ミース</th>
+            <th style="width:19%;border:1px solid #d9dad5;padding:6px 8px;background:#f0efec;text-align:left;">項目</th>
+            <th style="width:27%;border:1px solid #d9dad5;padding:6px 8px;background:#f0efec;text-align:left;">LIXIL 機能門柱 FT</th>
+            <th style="width:27%;border:1px solid #d9dad5;padding:6px 8px;background:#f0efec;text-align:left;">LIXIL 機能門柱 FF</th>
+            <th style="width:27%;border:1px solid #d9dad5;padding:6px 8px;background:#f0efec;text-align:left;">ユニソン ミース</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">全幅</td><td style="border:1px solid #d9dad5;padding:6px 8px;">165 mm（細身）</td><td style="border:1px solid #d9dad5;padding:6px 8px;">350 mm（扉を開くと 725 mm）</td></tr>
-          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">全高</td><td style="border:1px solid #d9dad5;padding:6px 8px;">1,500 mm</td><td style="border:1px solid #d9dad5;padding:6px 8px;">1,500 mm（埋込は1,510）</td></tr>
-          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">奥行き</td><td style="border:1px solid #d9dad5;padding:6px 8px;">350 mm</td><td style="border:1px solid #d9dad5;padding:6px 8px;">470 mm（扉を開くと 505 mm）</td></tr>
-          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">設置面積（閉時）</td><td style="border:1px solid #d9dad5;padding:6px 8px;">約 0.058 ㎡</td><td style="border:1px solid #d9dad5;padding:6px 8px;">約 0.165 ㎡（FTの約2.9倍）</td></tr>
-          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">重量</td><td style="border:1px solid #d9dad5;padding:6px 8px;">約 27 kg</td><td style="border:1px solid #d9dad5;padding:6px 8px;">35.3 kg（アンカー式）</td></tr>
-          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">宅配ボックス</td><td style="border:1px solid #d9dad5;padding:6px 8px;">80サイズ・25kgまで</td><td style="border:1px solid #d9dad5;padding:6px 8px;">投函口 幅345×高37 mm</td></tr>
-          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">本体価格（税込・参考）</td><td style="border:1px solid #d9dad5;padding:6px 8px;">229,000 円〜</td><td style="border:1px solid #d9dad5;padding:6px 8px;">280,500〜319,000 円</td></tr>
+          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">全幅</td><td style="border:1px solid #d9dad5;padding:6px 8px;">165 mm（細身）</td><td style="border:1px solid #d9dad5;padding:6px 8px;">426 mm</td><td style="border:1px solid #d9dad5;padding:6px 8px;">350 mm（扉を開くと 725 mm）</td></tr>
+          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">全高</td><td style="border:1px solid #d9dad5;padding:6px 8px;">1,500 mm</td><td style="border:1px solid #d9dad5;padding:6px 8px;">1,353 mm（3機種で最も低い）</td><td style="border:1px solid #d9dad5;padding:6px 8px;">1,500 mm（埋込は1,510）</td></tr>
+          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">奥行き</td><td style="border:1px solid #d9dad5;padding:6px 8px;">350 mm</td><td style="border:1px solid #d9dad5;padding:6px 8px;">470 mm</td><td style="border:1px solid #d9dad5;padding:6px 8px;">470 mm（扉を開くと 505 mm）</td></tr>
+          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">設置面積（閉時）</td><td style="border:1px solid #d9dad5;padding:6px 8px;">約 0.058 ㎡</td><td style="border:1px solid #d9dad5;padding:6px 8px;">約 0.200 ㎡（FTの約3.5倍・3機種で最大）</td><td style="border:1px solid #d9dad5;padding:6px 8px;">約 0.165 ㎡（FTの約2.9倍）</td></tr>
+          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">重量</td><td style="border:1px solid #d9dad5;padding:6px 8px;">約 27 kg</td><td style="border:1px solid #d9dad5;padding:6px 8px;">ボックスセット梱包 約 29 kg<br><span class="small muted">※本体総重量はカタログ要確認</span></td><td style="border:1px solid #d9dad5;padding:6px 8px;">35.3 kg（アンカー式）</td></tr>
+          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">宅配ボックス</td><td style="border:1px solid #d9dad5;padding:6px 8px;">80サイズ・25kgまで</td><td style="border:1px solid #d9dad5;padding:6px 8px;"><strong>120サイズまで</strong>・フラップ式で複数受取可（2Lペットボトル6本入り2ケース相当）</td><td style="border:1px solid #d9dad5;padding:6px 8px;">投函口 幅345×高37 mm</td></tr>
+          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">ポスト</td><td style="border:1px solid #d9dad5;padding:6px 8px;">一体型</td><td style="border:1px solid #d9dad5;padding:6px 8px;">前入れ前出し／前入れ後出しを選択可</td><td style="border:1px solid #d9dad5;padding:6px 8px;">一体型</td></tr>
+          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">デザイン・カラー</td><td style="border:1px solid #d9dad5;padding:6px 8px;">標準的</td><td style="border:1px solid #d9dad5;padding:6px 8px;">木目調（チェリーウッド・オーク等）〜単色まで、フレーム／センターブロック／ボックスを個別に選択可</td><td style="border:1px solid #d9dad5;padding:6px 8px;">標準的</td></tr>
+          <tr><td style="border:1px solid #d9dad5;padding:6px 8px;">本体価格（税込・参考）</td><td style="border:1px solid #d9dad5;padding:6px 8px;">229,000 円〜</td><td style="border:1px solid #d9dad5;padding:6px 8px;">277,700 円〜（インターホン別）<br><span class="small muted">※ネット販売店の実勢では16〜21万円台の例あり</span></td><td style="border:1px solid #d9dad5;padding:6px 8px;">280,500〜319,000 円</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="muted small" style="margin:2px 0 0;">※ 寸法・価格はメーカー公表値・カタログに基づく参考値です。FTは幅が細く省スペースで安価、ミースは存在感がある一方で設置スペースを要し、扉の開く向きに配慮が必要です。</p>
+      <div class="tbl-fade" aria-hidden="true"></div>
+      </div>
+      <p class="tbl-hint">横にスクロールすると3機種を並べて比較できます</p>
+      </div>
+      <p class="muted small" style="margin:2px 0 0;">※ 寸法・価格はメーカー公表値・販売店カタログに基づく参考値です。FTは幅が細く省スペースで安価、<strong>FFは宅配ボックスの容量（120サイズ）が3機種で最大</strong>でカラーの自由度も高い一方で設置面積は最も大きく（全高は最も低い1,353mmで圧迫感は控えめ）、ミースは存在感がある一方で設置スペースを要し扉の開く向きに配慮が必要です。</p>
     </div>
 
     <div class="req">
@@ -285,7 +311,7 @@
     </div>
 
     <h3>駐車スペースの使い方（イメージ）</h3>
-    <p class="muted small">玄関ポーチは地面より一段高い屋外デッキで、建物南西角から前（南）へ約0.5m・左（西）へ約0.5m突き出しています（車は乗りません）。ポーチが前に出る分、駐車場の奥行は玄関ポーチ前だけ約4.7m、主屋前は約5.2mです。実車の寸法（フリード 4.27×1.70m／CX-5 4.58×1.85m）で作図しています。門柱の機種・位置、駐車の状態、アプローチの形状（直線／S字）を切り替えて、計24パターンをご確認いただけます。</p>
+    <p class="muted small">玄関ポーチは地面より一段高い屋外デッキで、建物南西角から前（南）へ約0.5m・左（西）へ約0.5m突き出しています（車は乗りません）。ポーチが前に出る分、駐車場の奥行は玄関ポーチ前だけ約4.7m、主屋前は約5.2mです。実車の寸法（フリード 4.27×1.70m／CX-5 4.58×1.85m）で作図しています。門柱の機種（FT／FF／ミース）・位置、駐車の状態、アプローチの形状（直線／S字）を切り替えて、計36パターンをご確認いただけます。</p>
     <style>
     .pk-grp{display:inline-flex;gap:6px;flex-wrap:wrap;}
     .pk-grp button{padding:6px 12px;font-size:13px;border:1px solid #cfd2cf;background:#fff;color:#23282e;border-radius:6px;cursor:pointer;font-family:inherit;line-height:1.2;}
@@ -297,7 +323,7 @@
     </style>
     <div class="pk-ui">
       <div style="display:flex;flex-wrap:wrap;gap:20px;margin:16px 0 4px;">
-        <div><div class="pk-ui-label">門柱の機種</div><div class="pk-grp" id="g-brand"><button data-k="brand" data-v="ft">LIXIL FT</button><button data-k="brand" data-v="mies">ユニソン ミース</button></div></div>
+        <div><div class="pk-ui-label">門柱の機種</div><div class="pk-grp" id="g-brand"><button data-k="brand" data-v="ft">LIXIL FT</button><button data-k="brand" data-v="ff">LIXIL FF</button><button data-k="brand" data-v="mies">ユニソン ミース</button></div></div>
         <div><div class="pk-ui-label">門柱の位置</div><div class="pk-grp" id="g-pos"><button data-k="pos" data-v="approach">アプローチ寄り</button><button data-k="pos" data-v="road">道路際</button></div></div>
         <div><div class="pk-ui-label">駐車の状態</div><div class="pk-grp" id="g-car"><button data-k="car" data-v="0">なし</button><button data-k="car" data-v="1">1台</button><button data-k="car" data-v="2">2台</button></div></div>
         <div><div class="pk-ui-label">アプローチ</div><div class="pk-grp" id="g-approach"><button data-k="approach" data-v="straight">直線</button><button data-k="approach" data-v="scurve">S字</button></div></div>
@@ -309,7 +335,9 @@
     <script>
     (function(){
       var S={brand:'ft',pos:'approach',car:1,approach:'straight'};
-      var bn={ft:'LIXIL FT',mies:'ユニソン ミース'};
+      var bn={ft:'LIXIL FT',ff:'LIXIL FF',mies:'ユニソン ミース'};
+      var bc={ft:'#34424f',ff:'#6d4aa0',mies:'#c0392b'};
+      var sn={ft:'幅0.165m・宅配BOX付',ff:'幅0.426m・宅配BOX 120サイズ',mies:'幅0.35m（開0.725m）'};
       var pn={approach:'門柱アプローチ寄り',road:'門柱道路際'};
       var cn={0:'駐車なし',1:'普段：フリード1台（右）',2:'来客時：左フリード＋右CX-5'};
       var an={straight:'アプローチ直線',scurve:'アプローチS字'};
@@ -353,10 +381,13 @@
         return b;
       }
       function gatepost(){
-        var b='', brandFill=S.brand==='ft'?'#34424f':'#c0392b';
+        var b='';
         var ny = S.pos==='road' ? 643.5 : 495;
         if(S.brand==='ft'){
           b+='<rect x="240" y="'+ny+'" width="5.9" height="12.5" fill="#34424f" stroke="#1c2126" stroke-width="0.6"/>';
+        } else if(S.brand==='ff'){
+          var fy = S.pos==='road' ? 639.2 : 495;
+          b+='<rect x="240" y="'+fy+'" width="15.2" height="16.8" fill="#6d4aa0" fill-opacity="0.24" stroke="#6d4aa0" stroke-width="1"/>';
         } else {
           var oy = S.pos==='road' ? 638 : 495;
           var cy = S.pos==='road' ? 639.2 : 495;
@@ -366,8 +397,7 @@
         var ly = S.pos==='road' ? 641 : 507;
         b+='<line x1="176" y1="'+ly+'" x2="239" y2="'+ly+'" stroke="#8b8f97" stroke-width="1"/>';
         b+='<text x="120" y="'+(ly-7)+'" font-size="11" fill="#23282e">機能門柱 '+bn[S.brand]+'</text>';
-        var sub = S.brand==='ft' ? '幅0.165m・宅配BOX付' : '幅0.35m（開0.725m）';
-        b+='<text x="120" y="'+(ly+7)+'" font-size="11" fill="#6b7280">'+sub+'</text>';
+        b+='<text x="120" y="'+(ly+7)+'" font-size="11" fill="#6b7280">'+sn[S.brand]+'</text>';
         return b;
       }
       function cars(){
@@ -400,7 +430,7 @@
         items.push(['#e6efe0','#9fb890','砂利＋防草シート']);
         if(S.car>=1) items.push(['blue','','フリード（実寸）']);
         if(S.car===2) items.push(['teal','','マツダ CX-5（実寸）']);
-        items.push([S.brand==='ft'?'#34424f':'#c0392b','','機能門柱 '+bn[S.brand]]);
+        items.push([bc[S.brand],'','機能門柱 '+bn[S.brand]]);
         if(S.car<2) items.push(['chain','','収納ポールチェーン']);
         var b='', y=150;
         for(var i=0;i<items.length;i++){
@@ -424,6 +454,9 @@
         return s;
       }
       function note(){
+        if(S.brand==='ff'){
+          return 'FFは幅0.426mと3機種で最大。この位置だと化粧アプローチに約0.26m掛かりますが、アプローチの幅・位置は未定のため調整できます。宅配ボックスは120サイズで3機種中いちばん大きく、全高は1,353mmと最も低めです。';
+        }
         if(S.brand==='mies' && S.car===2){
           return 'ミースは開時（破線）がやや大きめ。2台のときは左のフリードを少し後ろにずらす／扉を道路側・西に開けば干渉しません（2台は年数回・前後ずらしOKの前提）。';
         }
@@ -1025,6 +1058,21 @@
     track.addEventListener('scroll', updateButtons);
     window.addEventListener('resize', updateButtons);
     updateButtons();
+  });
+
+  // ===== 横に長い表：スクロールできることを示すヒントとフェード =====
+  document.querySelectorAll('.tbl-scroll').forEach(function(box){
+    var wrap=box.querySelector('.tbl-wrap');
+    if(!wrap){ return; }
+    function update(){
+      var over=wrap.scrollWidth - wrap.clientWidth;
+      box.classList.toggle('is-scrollable', over > 2);
+      box.classList.toggle('at-end', wrap.scrollLeft >= over - 2);
+    }
+    wrap.addEventListener('scroll', update);
+    window.addEventListener('resize', update);
+    if(window.ResizeObserver){ new ResizeObserver(update).observe(wrap); }
+    update();
   });
 
   lbClose.addEventListener('click', closeLightbox);
